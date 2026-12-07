@@ -70,14 +70,13 @@ Python 3.10+ and Java compatible with PySpark are required.
 ```powershell
 python -m venv .venv
 .venv\\Scripts\\Activate.ps1
-python -m pip install -r requirements-test.txt
-$env:PYTHONPATH="src"
+python -m pip install -e ".[test]"
 python -m pytest -q
 ```
 
 ## Databricks and Azure setup
 1. Create a Unity Catalog schema and Volume for sample files.
-2. Upload `sample-data/` and install/package `src/automotive_platform` as a workspace library.
+2. Upload `sample-data/` and install the project wheel built from `pyproject.toml` as a Databricks library.
 3. Update catalog and Volume paths in notebooks.
 4. Run notebooks in numerical order.
 5. Configure the Spark Event Hubs connector, secret scope and durable checkpoint storage before streaming.
