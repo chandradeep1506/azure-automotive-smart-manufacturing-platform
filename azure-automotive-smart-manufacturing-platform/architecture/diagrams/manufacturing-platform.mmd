@@ -1,0 +1,14 @@
+flowchart LR
+ ERP[ERP / Supplier] --> ADF[ADF]
+ MES[MES / Production] --> ADF
+ QMS[QMS / Quality] --> ADF
+ PLC[Machine telemetry] --> EH[Event Hubs]
+ ADF --> LAND[ADLS Landing]
+ LAND --> BR[Bronze Delta]
+ EH --> BR
+ BR --> SI[Silver]
+ SI --> GO[Gold KPIs]
+ GO --> FAB[Fabric / Power BI]
+ UC[Unity Catalog / RBAC] -.-> BR
+ UC -.-> SI
+ UC -.-> GO

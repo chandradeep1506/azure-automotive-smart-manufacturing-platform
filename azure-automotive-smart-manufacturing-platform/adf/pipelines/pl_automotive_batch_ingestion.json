@@ -1,0 +1,41 @@
+{
+  "name": "pl_automotive_batch_ingestion",
+  "properties": {
+    "parameters": {
+      "sourceFolder": {
+        "type": "String",
+        "defaultValue": "automotive"
+      },
+      "landingFolder": {
+        "type": "String",
+        "defaultValue": "landing/automotive"
+      }
+    },
+    "activities": [
+      {
+        "name": "Copy_Production_Orders",
+        "type": "Copy",
+        "inputs": [
+          {
+            "referenceName": "ds_automotive_source_csv",
+            "type": "DatasetReference"
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_automotive_landing_csv",
+            "type": "DatasetReference"
+          }
+        ],
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource"
+          },
+          "sink": {
+            "type": "DelimitedTextSink"
+          }
+        }
+      }
+    ]
+  }
+}

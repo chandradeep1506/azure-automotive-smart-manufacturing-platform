@@ -1,0 +1,3 @@
+receipt_id,line_id,supplier_id,component_id,lot_id,received_qty,receipt_ts
+GR-1001,1,SUP-01,BATTERY-MODULE,LOT-BAT-22,500,2026-01-04T06:00:00
+GR-1002,1,SUP-02,WIRING-HARNESS,LOT-WIR-19,1200,2026-01-04T07:30:00

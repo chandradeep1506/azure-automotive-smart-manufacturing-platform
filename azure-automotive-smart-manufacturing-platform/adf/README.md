@@ -1,0 +1,1 @@
+Starter template only. Create linked services and datasets ds_automotive_source_csv and ds_automotive_landing_csv, configure identity/networking and test in a development factory.\n

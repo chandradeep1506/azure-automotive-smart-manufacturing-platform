@@ -1,0 +1,4 @@
+production_order_id,plant_id,line_id,model_code,planned_units,good_units,production_date
+PO-7001,DE-BY-01,LINE-A,EV-SUV,100,96,2026-01-05
+PO-7002,DE-BY-01,LINE-B,EV-SEDAN,80,76,2026-01-05
+PO-7003,DE-BY-01,LINE-A,EV-SUV,110,103,2026-01-06

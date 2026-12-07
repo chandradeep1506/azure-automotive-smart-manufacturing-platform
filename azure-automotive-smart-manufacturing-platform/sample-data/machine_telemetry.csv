@@ -1,0 +1,8 @@
+source_event_id,plant_id,machine_id,event_ts,metric_name,metric_value,unit
+evt-1001,DE-BY-01,WELD-07,2026-01-05T08:00:00,temperature,72.5,C
+evt-1002,DE-BY-01,WELD-07,2026-01-05T08:01:00,temperature,73.1,C
+evt-1003,DE-BY-01,PAINT-02,2026-01-05T08:02:00,vibration,0.21,mm_s
+evt-1004,DE-BY-01,ASSEMBLY-03,2026-01-05T08:03:00,cycle_time,48.2,seconds
+evt-1005,DE-BY-01,WELD-07,2026-01-05T08:04:00,temperature,74.0,C
+evt-1005,DE-BY-01,WELD-07,2026-01-05T08:04:00,temperature,74.0,C
+evt-1006,DE-BY-01,PAINT-02,2026-01-05T08:05:00,vibration,bad,mm_s

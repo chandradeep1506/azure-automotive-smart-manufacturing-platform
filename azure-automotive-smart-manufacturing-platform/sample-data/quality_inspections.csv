@@ -1,0 +1,4 @@
+inspection_id,vin_token,plant_id,line_id,inspection_date,defect_code,severity,first_pass_result,disposition
+QI-9001,VIN-T-001,DE-BY-01,LINE-A,2026-01-05,PAINT_SCRATCH,LOW,PASS,ACCEPT
+QI-9002,VIN-T-002,DE-BY-01,LINE-A,2026-01-05,WELD_GAP,HIGH,FAIL,REWORK
+QI-9003,VIN-T-003,DE-BY-01,LINE-B,2026-01-05,TRIM_FIT,MEDIUM,FAIL,REWORK
