@@ -1,6 +1,6 @@
 # Azure Automotive Smart Manufacturing Data Platform
 
-[![Python tests](https://github.com/REPLACE_OWNER/azure-automotive-smart-manufacturing-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/REPLACE_OWNER/azure-automotive-smart-manufacturing-platform/actions/workflows/tests.yml)
+[![Python tests](https://github.com/chandradeep1506/azure-automotive-smart-manufacturing-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/chandradeep1506/azure-automotive-smart-manufacturing-platform/actions/workflows/tests.yml)
 
 Independent portfolio reference architecture integrating automotive supplier, production, industrial IoT, quality and finished-vehicle delivery data using Azure, Databricks, PySpark and Delta Lake.
 
@@ -48,7 +48,7 @@ flowchart LR
 - **Landing:** source files and captured events.
 - **Bronze:** source-faithful records plus source, ingestion timestamp and event/batch identifiers.
 - **Silver:** typed, validated, deduplicated and conformed entities; invalid records quarantined with reason codes.
-- **Gold:** production KPIs, supplier performance, quality trends, equipment health and dispatch readiness.
+- **Gold:** production attainment, first-pass yield, OEE (availability × performance × quality), machine-hour telemetry and supplier/dispatch data products.
 
 ## Repository structure
 ```text
@@ -69,7 +69,7 @@ tests/                     Unit tests
 Python 3.10+ and Java compatible with PySpark are required.
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 python -m pip install -r requirements-test.txt
 $env:PYTHONPATH="src"
 python -m pytest -q
@@ -77,16 +77,22 @@ python -m pytest -q
 
 ## Databricks and Azure setup
 1. Create a Unity Catalog schema and Volume for sample files.
-2. Upload `sample-data/` and `src/automotive_platform`.
+2. Upload `sample-data/` and install/package `src/automotive_platform` as a workspace library.
 3. Update catalog and Volume paths in notebooks.
 4. Run notebooks in numerical order.
-5. Configure Event Hubs secrets and checkpoint storage before streaming.
+5. Configure the Spark Event Hubs connector, secret scope and durable checkpoint storage before streaming.
 6. Create ADF linked services and datasets before importing its template.
 
 See [deployment guide](docs/deployment-guide.md). Databricks Free Edition supports selected Serverless Spark logic, but the full pattern requires separately provisioned Azure services.
 
+## KPI definitions and assumptions
+- **Production attainment:** good units / planned units. Undefined when planned units are zero.
+- **First-pass yield:** PASS inspections / PASS + FAIL inspections. Unknown outcomes are excluded from the denominator and should be monitored separately.
+- **OEE:** availability × performance × quality, using planned minutes, run minutes, ideal cycle time, total units and good units. Confirm shift calendars, planned downtime and ideal cycle standards with plant stakeholders before operational use.
+- **Machine-hour telemetry:** average, maximum and sample count grouped by plant, machine, metric, unit and event hour.
+
 ## Engineering principles
-Assume at-least-once delivery; retain event and ingestion timestamps; deduplicate only with stable event identifiers; define late-arrival and watermark policies; keep machine safety/control outside analytics; validate OEE and quality definitions with domain owners; use least privilege, managed identities, Key Vault, lineage and audit.
+Assume at-least-once delivery; retain event and ingestion timestamps; deduplicate with stable event identifiers and deterministic ordering; define late-arrival and watermark policies; keep machine safety/control outside analytics; validate OEE and quality definitions with domain owners; use least privilege, managed identities, Key Vault, lineage and audit.
 
 ## Limitations
 No live MES/ERP connector, OEM protocol integration, machine-control functionality, validated predictive-maintenance model, production SLA, security certification or live Azure deployment is included. KPI definitions and sample data are illustrative. Production use requires plant-specific modelling, OT/IT security review, load testing, DR and operational sign-off.
