@@ -39,7 +39,10 @@ def test_event_dedup_prefers_latest_ingestion(spark):
 
 
 def test_dedup_retains_unkeyed_rows(spark):
-    df = spark.createDataFrame([(None, "a"), (None, "b")], ["source_event_id", "payload"])
+    df = spark.createDataFrame(
+        [(None, "a"), (None, "b")],
+        "source_event_id STRING, payload STRING",
+    )
     assert deduplicate_telemetry(df).count() == 2
 
 
